@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Duhalingo Login</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Duhalingo Web</h1>
+    <h2>Login</h2>
+
+    <form method="POST" action="login.php">
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <select name="role" required>
+        <option value="">Select Role</option>
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+      </select>
+      <button type="submit">Login</button>
+    </form>
+
+    <p style="margin-top: 10px;">
+      Not registered yet? 
+      <a href="register.html" style="color: blue; text-decoration: underline;">Register here</a>
+    </p>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const msg = urlParams.get('msg');
+
+    if (msg === 'wrong_password') {
+      alert("❌ Incorrect password. Please try again.");
+    } else if (msg === 'user_not_found') {
+      alert("❌ User not found or role mismatch.");
+    } else if (msg === 'logged_out') {
+      alert("👋 You’ve been logged out.");
+    } else if (msg === 'role_mismatch') {
+      alert("⚠️ Role mismatch. Please select the correct role for your account.");
+    } else if (msg === 'fail') {
+      alert("❌ Login failed. Please try again.");
+    }
+  </script>
+</body>
+</html>
